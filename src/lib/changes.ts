@@ -1,7 +1,7 @@
 import { fmtWhen } from './dates';
 import type { Course, EvalsData, Folder } from './types';
 
-export type ChangeKind = 'grade' | 'regrade' | 'assignment' | 'due' | 'file';
+export type ChangeKind = 'grade' | 'regrade' | 'assignment' | 'due' | 'file' | 'comment';
 
 export interface Change {
   /** Estable: el mismo cambio detectado dos veces no se duplica. */
@@ -12,6 +12,13 @@ export interface Change {
   detail: string;
   at: number;
 }
+
+const hash = (s: string) => {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return (h >>> 0).toString(36);
+};
+const short = (s: string, n = 140) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
 
 const gradeText = (g: number | null, of: number | null) => (g == null ? '' : of ? `${g} / ${of}` : String(g));
 
@@ -33,6 +40,10 @@ export function diffEvals(course: Course, prev: EvalsData, next: EvalsData, now 
         out.push({ ...base, id: `grade:${course.id}:${a.id}:${a.grade}`, kind: 'grade', title: a.name, detail: `Te calificaron: ${gradeText(a.grade, a.outOf)}` });
       } else if (o.grade != null && a.grade != null && o.grade !== a.grade) {
         out.push({ ...base, id: `grade:${course.id}:${a.id}:${a.grade}`, kind: 'regrade', title: a.name, detail: `Cambió la nota: ${gradeText(o.grade, o.outOf)} → ${gradeText(a.grade, a.outOf)}` });
+      }
+      const c = (a.comment ?? '').trim();
+      if (c && c !== (o.comment ?? '').trim()) {
+        out.push({ ...base, id: `comment:${course.id}:${a.id}:${hash(c)}`, kind: 'comment', title: a.name, detail: `Comentario del profe: “${short(c.replace(/\s+/g, ' '))}”` });
       }
       if (a.dueAt != null && o.dueAt !== a.dueAt && a.grade == null) {
         out.push({ ...base, id: `due:${course.id}:${a.id}:${a.dueAt}`, kind: 'due', title: a.name, detail: o.dueAt == null ? `Ahora tiene fecha: ${fmtWhen(a.dueAt, now)}` : `Cambió la fecha: ahora ${fmtWhen(a.dueAt, now)}` });

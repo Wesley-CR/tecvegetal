@@ -39,3 +39,18 @@ it('MA2404 real: III parcial vale 27 y cada tarea 25/7', () => {
   expect(p.evaluated).toBe(65.9);
   expect(p.remaining).toBe(34.1);
 });
+
+it('comentario del profe (estructura real de IC6831)', () => {
+  const html = `<div id="content_assigns"><div id="h_1" class="title_acor_grade"><span class="clase" title="Lecturas (10%)">Lecturas</span><div class="sub_total" item_weight="10">8</div></div>
+  <div class="container_accor_detail"><div class="container_accor" assign_id="9"><div class="head_subaccord"><span class="assignNameText">Lecture 1</span></div>
+  <div class="content_delivery"><div class="col-md-6">
+    <div class="content_description row"><p class="title_subsection">Nota obtenida:</p><div class="body_style">80 / 100</div></div>
+    <div class="content_description row"> <p class="title_subsection">Comentarios:</p> <div class="body_style">Le falta un poco de claridad y la falta a la opinion</div> </div>
+  </div></div></div>
+  <div class="container_accor" assign_id="10"><div class="head_subaccord"><span class="assignNameText">Examen 1</span></div>
+  <div class="content_delivery"><div class="content_description row"> <p class="title_subsection">Comentarios:</p> <div class="body_style"></div> </div></div></div></div></div>`;
+  const data = parseEvals(new DOMParser().parseFromString(html, 'text/html'), 'https://tecdigital.tec.ac.cr/x');
+  const [l1, ex] = data.categories[0].assignments;
+  expect(l1.comment).toBe('Le falta un poco de claridad y la falta a la opinion');
+  expect(ex.comment).toBe('');
+});

@@ -40,6 +40,9 @@ export interface Assignment {
   /** Puntos del curso que vale, si el TEC lo muestra ("16.49 / 23.00" en el encabezado). */
   worth?: number | null;
   description: string;
+  /** Comentario del profe al calificar ("Comentarios:" en el detalle). */
+  comment?: string;
+  commentLinks?: Link[];
   links: Link[];
   value: string;
   groupSize: string;

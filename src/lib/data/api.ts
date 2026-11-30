@@ -37,7 +37,7 @@ export const evalsUrl = (c: Course) => `${c.base}evaluation/tda-ce-estudiante/td
 
 // Subir EVALS_V cuando cambia lo que el parser saca de la página: así no se usa
 // un caché parseado con la versión vieja (le faltarían campos nuevos).
-const EVALS_V = 2;
+const EVALS_V = 3;
 export const evalsRes = (c: Course) =>
   resource<EvalsData>(`evals${EVALS_V}:${c.id}`, TTL.evals, async (p) => {
     const url = evalsUrl(c);

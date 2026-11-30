@@ -40,4 +40,10 @@ describe('novedades', () => {
     expect(out.map((c) => c.title)).toEqual(['n2']);
     expect(out[0].detail).toBe('Archivo nuevo en Apuntes');
   });
+
+  it('comentario nuevo del profe', () => {
+    const out = diffEvals(course, evals(a('1', { grade: 80 })), evals(a('1', { grade: 80, comment: 'Falta en la opinion' })));
+    expect(out.map((c) => [c.kind, c.detail])).toEqual([['comment', 'Comentario del profe: “Falta en la opinion”']]);
+    expect(diffEvals(course, evals(a('1', { comment: 'x' })), evals(a('1', { comment: 'x' })))).toEqual([]);
+  });
 });

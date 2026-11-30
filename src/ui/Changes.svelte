@@ -14,7 +14,7 @@
   const current = $derived(courses.data?.current ?? []);
   const list = $derived(changes.list.filter((c) => current.some((x) => x.id === c.courseId)));
   const shown = $derived(expanded ? list : list.slice(0, 5));
-  const LABEL: Record<ChangeKind, string> = { grade: 'Nota', regrade: 'Nota', assignment: 'Nueva', due: 'Fecha', file: 'Archivo' };
+  const LABEL: Record<ChangeKind, string> = { grade: 'Nota', regrade: 'Nota', assignment: 'Nueva', due: 'Fecha', file: 'Archivo', comment: 'Comentario' };
 </script>
 
 {#if list.length}
@@ -52,7 +52,7 @@
   a { display: flex; align-items: baseline; gap: 14px; padding: 11px 20px; }
   a:hover { background: var(--raise); text-decoration: none; }
   .kind { flex: none; width: 4.5rem; font-size: var(--fs-xs); font-weight: 700; color: var(--muted); }
-  .kind[data-kind='grade'], .kind[data-kind='regrade'] { color: var(--ok); }
+  .kind[data-kind='grade'], .kind[data-kind='regrade'], .kind[data-kind='comment'] { color: var(--ok); }
   .kind[data-kind='assignment'], .kind[data-kind='due'] { color: var(--u-soon); }
   .txt { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
   .code { color: var(--c); font-size: var(--fs-s); }

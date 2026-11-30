@@ -43,7 +43,7 @@
     <div class="calc-head">
       <h2 id="calc-title">Nota</h2>
       <p class="updated muted">
-        {#if res.loading}Actualizando…{:else if res.updatedAt}Actualizado {fmtRelative(res.updatedAt, now)}{/if}
+        {#if res.loading}Actualizando…{:else if res.updatedAt}Actualizado {now - res.updatedAt < 60_000 ? 'recién' : fmtRelative(res.updatedAt, now)}{/if}
       </p>
     </div>
     {#if past && proj}

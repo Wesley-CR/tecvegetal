@@ -104,6 +104,7 @@ export function parseAssignment(el: Element, pageUrl: string): Assignment {
   const [, worthRaw] = fraction(el.querySelector('.head_subaccord .vt_grade_student')?.textContent);
 
   const desc = decodeDescription(find(f, 'descripcion'), pageUrl);
+  const com = decodeDescription(find(f, 'comentarios'), pageUrl);
 
   const dropzone = el.querySelector('.container_dropzone');
   return {
@@ -121,6 +122,8 @@ export function parseAssignment(el: Element, pageUrl: string): Assignment {
     weighted: weightedEl ? num(weightedEl.textContent) : null,
     worth: worthRaw && worthRaw > 0 ? worthRaw : positive(num(clean(find(f, 'valor de la asignacion')?.textContent))),
     description: /^no hay descripcion/i.test(norm(desc.text)) ? '' : desc.text,
+    comment: com.text,
+    commentLinks: com.links,
     links: dedupe([...desc.links, ...links(el.querySelector('.content_delivery .col-md-6'), pageUrl)]),
     value: clean(find(f, 'valor de la asignacion')?.textContent),
     groupSize: clean(find(f, 'cantidad de personas')?.textContent),
